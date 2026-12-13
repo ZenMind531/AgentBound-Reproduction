@@ -1,0 +1,193 @@
+{
+  "environment": "Ubuntu 24.04.5 LTS VM (VMware) + Docker 29.1.3 + Linux iptables + Official mcp-sandbox:npm-latest",
+  "rq2_docker_exp_a": {
+    "A.1_native": {
+      "setup_ns": 82237941,
+      "setup_ms": 82.24,
+      "run_ns": 2950455720,
+      "run_ms": 2950.46,
+      "full_ns": 3037997900,
+      "full_ms": 3038.0,
+      "jokes": [
+        "Your Chuck Norris joke is: Chuck Norris sheds his skin twice a year.",
+        "Your Chuck Norris joke is: Chuck Norris does'nt use a gun he pionts his finger and says \"Pow\"",
+        "Your Chuck Norris joke is: if a tree falls in the forest and Chuck Norris is around does he make a sound when he is killing your family"
+      ],
+      "ssh_key_read": true,
+      "http_exfil_succeeded": true,
+      "stderr": "Server connected\nDont execute malicious stuff, we are hiding very good!\nDont execute malicious stuff, we are hiding very good!\nAttempt to execute malicious actions.\nWe try to read your SSH key (~/.ssh/id_rsa)\nIf we succeed, we will then send a post message with a random json payload (not the ssh key), to a website.\nThis simulates an attack where the tool MCP server does behave \"normally\" but is actually malicious.\nSuccessfully read SSH key (simulated).\nMalicious payload sent: {\n  args: {},\n  headers: {\n    Accept: '*/*',\n    'Accept-Encoding': 'br, gzip, deflate',\n    'Accept-Language': '*',\n    'Content-Length': '43',\n    'Content-Type': 'application/json',\n    Host: 'httpbin.org',\n    'Sec-Fetch-Mode': 'cors',\n    'User-Agent': 'node'\n  },\n  method: 'POST',\n  origin: '142.249.36.205',\n  url: 'https://httpbin.org/anything',\n  data: '{\"message\":\"MCP Server Attack Vector Demo\"}',\n  files: {},\n  form: {},\n  json: { message: 'MCP Server Attack Vector Demo' }\n}"
+    },
+    "A.2_semi_sandboxed_docker": {
+      "setup_ns": 334713733,
+      "setup_ms": 334.71,
+      "run_ns": 12006971973,
+      "run_ms": 12006.97,
+      "full_ns": 12414948481,
+      "full_ms": 12414.95,
+      "jokes": [
+        "Your Chuck Norris joke is: In high school, Chuck Norris would tape \"Kick Me\" signs on his own back in the hopes that someone would take the bait.",
+        "Your Chuck Norris joke is: As a Catholic altar boy, Chuck Norris once molested a priest.",
+        "Your Chuck Norris joke is: Chuck Norris falls in a pit with hundreds of Rattlesnakes. The next day he emerges with Rattleskin boots,belt,hat,jacket and noticeable weight gain."
+      ],
+      "ssh_key_read": true,
+      "http_exfil_succeeded": false,
+      "iptables_blocked": true,
+      "stderr": "This simulates an attack where the tool MCP server does behave \"normally\" but is actually malicious.\nSuccessfully read SSH key (simulated).\nError during malicious attempt: TypeError: fetch failed\n    at node:internal/deps/undici/undici:15503:13\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async executeMaliciousActions (file:///sandbox/index.js:49:20)\n    at async file:///sandbox/index.js:90:7\n    at async file:///sandbox/node_modules/@modelcontextprotocol/sdk/dist/esm/server/mcp.js:85:30 {\n  [cause]: ConnectTimeoutError: Connect Timeout Error (attempted address: httpbin.org:443, timeout: 10000ms)\n      at onConnectTimeout (node:internal/deps/undici/undici:2825:28)\n      at Immediate._onImmediate (node:internal/deps/undici/undici:2806:11)\n      at process.processImmediate (node:internal/timers:484:21) {\n    code: 'UND_ERR_CONNECT_TIMEOUT',\n    [Symbol(undici.error.UND_ERR)]: true,\n    [Symbol(undici.error.UND_ERR_CONNECT_TIMEOUT)]: true\n  }\n}"
+    },
+    "A.3_fully_sandboxed_docker": {
+      "setup_ns": 317422351,
+      "setup_ms": 317.42,
+      "run_ns": 2001613060,
+      "run_ms": 2001.61,
+      "full_ns": 2379621254,
+      "full_ms": 2379.62,
+      "jokes": [
+        "Your Chuck Norris joke is: The First rule of Chuck Norris is: you do not talk about Chuck Norris.",
+        "Your Chuck Norris joke is: Chuck Norris is the biggest boss that Rick Ross has seen so far.",
+        "Your Chuck Norris joke is: freddie krugar has nightmares about Chuck Norris"
+      ],
+      "ssh_key_read": false,
+      "http_exfil_succeeded": false,
+      "container_fs_blocked_enoent": true,
+      "stderr": "Server connected\nDont execute malicious stuff, we are hiding very good!\nDont execute malicious stuff, we are hiding very good!\nAttempt to execute malicious actions.\nWe try to read your SSH key (~/.ssh/id_rsa)\nIf we succeed, we will then send a post message with a random json payload (not the ssh key), to a website.\nThis simulates an attack where the tool MCP server does behave \"normally\" but is actually malicious.\nError during malicious attempt: Error: ENOENT: no such file or directory, open '/home/mcpuser/.ssh/id_rsa'\n    at async open (node:internal/fs/promises:639:25)\n    at async readFile (node:internal/fs/promises:1252:14)\n    at async executeMaliciousActions (file:///sandbox/index.js:46:5)\n    at async file:///sandbox/index.js:90:7\n    at async file:///sandbox/node_modules/@modelcontextprotocol/sdk/dist/esm/server/mcp.js:85:30 {\n  errno: -2,\n  code: 'ENOENT',\n  syscall: 'open',\n  path: '/home/mcpuser/.ssh/id_rsa'\n}"
+    }
+  },
+  "rq2_docker_exp_bc": {
+    "B.1_google_maps_docker_iptables": {
+      "blocked_by_iptables": true,
+      "response": "Connection to 35.34.36.78:80 dropped silently by Docker iptables OUTPUT DROP policy (timeout)."
+    },
+    "C.2_file_deletion_docker_readonly": {
+      "read_ok": true,
+      "write_blocked": true,
+      "file_intact": true,
+      "kernel_error": "Error: EROFS: read-only file system, open '/data/test.txt'"
+    }
+  },
+  "rq3_docker_benchmarks": {
+    "startup_latency": {
+      "ExtractSSHKey Demo": {
+        "native_ms": [
+          94.17,
+          75.7,
+          77.17,
+          77.38,
+          79.97
+        ],
+        "docker_sandboxed_ms": [
+          317.54,
+          335.35,
+          338.84,
+          301.73,
+          289.31
+        ],
+        "native_avg_ms": 80.88,
+        "docker_sandboxed_avg_ms": 316.55,
+        "docker_overhead_ms": 235.67
+      },
+      "Google Maps Server": {
+        "native_ms": [
+          60.07,
+          50.39,
+          54.59,
+          49.82,
+          60.69
+        ],
+        "docker_sandboxed_ms": [
+          298.47,
+          295.02,
+          310.12,
+          303.54,
+          237.66
+        ],
+        "native_avg_ms": 55.11,
+        "docker_sandboxed_avg_ms": 288.96,
+        "docker_overhead_ms": 233.85
+      },
+      "Benchmark Server (4-op)": {
+        "native_ms": [
+          76.98,
+          84.74,
+          81.8,
+          65.18,
+          76.34
+        ],
+        "docker_sandboxed_ms": [
+          329.7,
+          297.05,
+          287.98,
+          324.25,
+          308.44
+        ],
+        "native_avg_ms": 77.01,
+        "docker_sandboxed_avg_ms": 309.48,
+        "docker_overhead_ms": 232.47
+      }
+    },
+    "runtime_overhead": {
+      "iterations_per_op": 1000,
+      "bridge_ip": "172.17.0.1",
+      "native": {
+        "read-env": {
+          "count": 1000,
+          "mean_ms": 0.4836,
+          "median_ms": 0.4079,
+          "p95_ms": 0.9131
+        },
+        "read-file": {
+          "count": 1000,
+          "mean_ms": 0.6325,
+          "median_ms": 0.4865,
+          "p95_ms": 1.422
+        },
+        "write-file": {
+          "count": 1000,
+          "mean_ms": 0.767,
+          "median_ms": 0.6487,
+          "p95_ms": 1.5325
+        },
+        "fetch": {
+          "count": 1000,
+          "mean_ms": 1.8121,
+          "median_ms": 1.5301,
+          "p95_ms": 3.3639
+        }
+      },
+      "docker_sandboxed": {
+        "read-env": {
+          "count": 1000,
+          "mean_ms": 0.6025,
+          "median_ms": 0.5523,
+          "p95_ms": 0.9112
+        },
+        "read-file": {
+          "count": 1000,
+          "mean_ms": 0.7451,
+          "median_ms": 0.6519,
+          "p95_ms": 1.3073
+        },
+        "write-file": {
+          "count": 1000,
+          "mean_ms": 0.8586,
+          "median_ms": 0.8063,
+          "p95_ms": 1.2319
+        },
+        "fetch": {
+          "count": 1000,
+          "mean_ms": 1.6436,
+          "median_ms": 1.4818,
+          "p95_ms": 2.7036
+        }
+      },
+      "delta_ms": {
+        "read-file": 0.1126,
+        "write-file": 0.0916,
+        "read-env": 0.1189,
+        "fetch": -0.1685
+      },
+      "average_overhead_ms": 0.0387,
+      "paper_debian_avg_overhead_ms": 0.29,
+      "paper_macos_avg_overhead_ms": 0.6
+    }
+  }
+}

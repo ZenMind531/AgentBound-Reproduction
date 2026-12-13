@@ -1,0 +1,16 @@
+[project]
+name = "manifest-creator-agent"
+version = "0.0.0"
+description = "LLM Agent that uses local file system servers to analyze a list of MCP servers and create the permission manifest"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "gitpython>=3.1.45",
+    "mcp-sandbox",
+    "nest-asyncio>=1.6.0",
+    "openai-agents>=0.2.9",
+    "python-dotenv>=1.1.1",
+]
+
+[tool.uv.sources]
+mcp-sandbox = { path = "../../sandbox/python" }

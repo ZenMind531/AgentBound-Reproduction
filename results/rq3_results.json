@@ -1,0 +1,179 @@
+{
+  "rq": "RQ3: Efficiency",
+  "startup_latency": {
+    "ExtractSSHKey Demo": {
+      "runs": 5,
+      "native_ms": [
+        101.58,
+        99.76,
+        94.11,
+        96.03,
+        96.9
+      ],
+      "sandboxed_ms": [
+        110.1,
+        116.6,
+        112.35,
+        112.04,
+        114.72
+      ],
+      "native_avg_ms": 97.68,
+      "sandboxed_avg_ms": 113.16,
+      "overhead_ms": 15.48,
+      "paper_reference": {
+        "macOS_N": 156.6,
+        "macOS_S": 359.4,
+        "Debian_N": 175.8,
+        "Debian_S": 608.4
+      }
+    },
+    "Google Maps Server": {
+      "runs": 5,
+      "native_ms": [
+        83.81,
+        87.87,
+        88.73,
+        84.86,
+        82.4
+      ],
+      "sandboxed_ms": [
+        84.73,
+        89.84,
+        88.89,
+        85.47,
+        88.04
+      ],
+      "native_avg_ms": 85.53,
+      "sandboxed_avg_ms": 87.39,
+      "overhead_ms": 1.86,
+      "paper_reference": {
+        "macOS_N": 79.2,
+        "macOS_S": 237.4,
+        "Debian_N": 76.0,
+        "Debian_S": 394.6
+      }
+    },
+    "MCP Server Time": {
+      "runs": 5,
+      "native_ms": [
+        657.47,
+        664.71,
+        653.91,
+        671.98,
+        669.7
+      ],
+      "sandboxed_ms": [
+        696.98,
+        669.53,
+        679.59,
+        658.04,
+        653.45
+      ],
+      "native_avg_ms": 663.55,
+      "sandboxed_avg_ms": 671.52,
+      "overhead_ms": 7.97,
+      "paper_reference": {
+        "macOS_N": 342.2,
+        "macOS_S": 502.2,
+        "Debian_N": 495.0,
+        "Debian_S": 675.9
+      }
+    },
+    "Benchmark Server (4-op)": {
+      "runs": 5,
+      "native_ms": [
+        96.77,
+        93.27,
+        96.77,
+        99.78,
+        97.97
+      ],
+      "sandboxed_ms": [
+        113.8,
+        113.87,
+        110.91,
+        110.64,
+        120.53
+      ],
+      "native_avg_ms": 96.91,
+      "sandboxed_avg_ms": 113.95,
+      "overhead_ms": 17.04,
+      "paper_reference": null
+    }
+  },
+  "runtime_overhead": {
+    "iterations_per_op": 1000,
+    "total_tool_calls_per_mode": 4000,
+    "native": {
+      "read-env": {
+        "count": 1000,
+        "mean_ms": 0.3137,
+        "median_ms": 0.3037,
+        "p95_ms": 0.4097,
+        "total_ms": 313.66
+      },
+      "read-file": {
+        "count": 1000,
+        "mean_ms": 0.4816,
+        "median_ms": 0.4651,
+        "p95_ms": 0.6113,
+        "total_ms": 481.61
+      },
+      "write-file": {
+        "count": 1000,
+        "mean_ms": 0.5916,
+        "median_ms": 0.576,
+        "p95_ms": 0.7531,
+        "total_ms": 591.62
+      },
+      "fetch": {
+        "count": 1000,
+        "mean_ms": 1.327,
+        "median_ms": 1.2761,
+        "p95_ms": 1.7056,
+        "total_ms": 1326.96
+      }
+    },
+    "sandboxed": {
+      "read-env": {
+        "count": 1000,
+        "mean_ms": 0.3069,
+        "median_ms": 0.2951,
+        "p95_ms": 0.4098,
+        "total_ms": 306.86
+      },
+      "read-file": {
+        "count": 1000,
+        "mean_ms": 0.4786,
+        "median_ms": 0.4617,
+        "p95_ms": 0.5992,
+        "total_ms": 478.63
+      },
+      "write-file": {
+        "count": 1000,
+        "mean_ms": 0.5823,
+        "median_ms": 0.5679,
+        "p95_ms": 0.7171,
+        "total_ms": 582.35
+      },
+      "fetch": {
+        "count": 1000,
+        "mean_ms": 1.2662,
+        "median_ms": 1.2226,
+        "p95_ms": 1.5431,
+        "total_ms": 1266.19
+      }
+    },
+    "delta_ms": {
+      "read-file": -0.003,
+      "write-file": -0.0093,
+      "read-env": -0.0068,
+      "fetch": -0.0608
+    },
+    "average_overhead_ms": -0.02,
+    "paper_reference_avg_overhead_ms": {
+      "macOS_Docker_Desktop": 0.6,
+      "Debian_Docker_28.4": 0.29
+    }
+  }
+}

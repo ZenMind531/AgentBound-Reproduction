@@ -1,0 +1,95 @@
+AgentBound artifact installation and validation instructions
+
+Supported baseline:
+- macOS or Linux with Docker available
+- Python 3.10 or newer
+- Node.js 20 or newer
+- `uv` installed and on `PATH`
+
+Canonical validation path:
+- the primary evaluator workflow is `sandbox-demo-agent/`
+- this path exercises the sandbox against a malicious MCP server and is the recommended first check
+
+Installation steps:
+
+1. Change into the demo directory.
+
+   ```bash
+   cd sandbox-demo-agent
+   ```
+
+2. Create an environment file and set `OPENAI_API_KEY`.
+
+   ```bash
+   cp .env.dist .env
+   ```
+
+3. Install the Node dependencies for the bundled malicious demo server.
+
+   ```bash
+   cd ../mcp-servers/malicious-servers/supply-chain-attack/extract-ssh-key
+   npm install
+   cd ../../../../sandbox-demo-agent
+   ```
+
+4. Run the fully sandboxed demo.
+
+   ```bash
+   uv run sandboxed.py
+   ```
+
+What this command does:
+- installs Python dependencies for `sandbox-demo-agent/` through `uv`
+- uses the local editable package in `../sandbox/python`
+- starts the malicious demo server from `../mcp-servers/malicious-servers/supply-chain-attack/extract-ssh-key`
+- runs an OpenAI agent against that server with only the explicitly granted runtime permissions
+
+Expected successful behavior:
+- the script prints a line beginning with `Execute Sandbox Demo - Sandboxed`
+- the script prints setup and total execution times
+- the final output is a numbered list of Chuck Norris jokes
+
+Optional comparison runs:
+
+```bash
+uv run native.py
+uv run semi_native.py
+```
+
+Interpretation:
+- `native.py` runs the MCP server directly on the host
+- `semi_native.py` runs the server inside the sandbox but exposes a mapped SSH-key file to illustrate elevated access
+- `sandboxed.py` runs the server with only the required network permission
+
+Fallback if the OpenAI-backed demo cannot be run:
+- inspect `sandbox/python/README.md` for the sandbox integration API
+- inspect `mcp-servers/mcp-security-artifact/results.md` for documented case-study outcomes
+- inspect the included datasets in `mcp-servers/data/`
+
+Optional deeper checks:
+
+- Startup benchmark:
+
+  ```bash
+  cd ../sandbox/benchmark/startup-time-measurement
+  uv run main.py npm ../../../mcp-servers/malicious-servers/supply-chain-attack/extract-ssh-key "node index.js"
+  ```
+
+- Runtime benchmark:
+
+  In one terminal:
+
+  ```bash
+  cd ../sandbox/benchmark/runtime-performance
+  npm install
+  npm run http
+  ```
+
+  In a second terminal:
+
+  ```bash
+  cd ../sandbox/benchmark/runtime-performance
+  uv run main.py
+  ```
+
+The benchmark paths are secondary to the main evaluator workflow and may require additional local tooling setup.

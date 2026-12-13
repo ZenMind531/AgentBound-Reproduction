@@ -1,0 +1,10 @@
+[project]
+name = "startup-time-measurement"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["mcp-sandbox", "openai-agents>=0.2.11"]
+
+[tool.uv.sources]
+mcp-sandbox = { path = "../../python" }

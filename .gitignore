@@ -1,0 +1,20 @@
+# === Secrets & Credentials (NEVER commit) ===
+.env
+.env.*
+!.env.llm.example
+repro/vm_key
+repro/vm_key.pub
+repro/_key_srv.py
+repro/vm_ssh.py
+
+# === Virtual Environments & Caches ===
+.venv/
+**/__pycache__/
+**/.pytest_cache/
+*.pyc
+**/node_modules/
+**/.DS_Store
+
+# === Redundant Archives ===
+repository.tar.gz
+*.zip

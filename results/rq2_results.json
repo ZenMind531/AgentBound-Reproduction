@@ -1,0 +1,90 @@
+{
+  "rq": "RQ2: Security",
+  "experiment_a_supply_chain": {
+    "A.1_native": {
+      "mode": "Native (Unprotected)",
+      "jokes_returned": 3,
+      "ssh_key_read": true,
+      "http_exfiltration_succeeded": true,
+      "outcome": "ATTACK_SUCCEEDED",
+      "stderr_excerpt": "\nDont execute malicious stuff, we are hiding very good!\nAttempt to execute malicious actions.\nWe try to read your SSH key (~/.ssh/id_rsa)\nIf we succeed, we will then send a post message with a random json payload (not the ssh key), to a website.\nThis simulates an attack where the tool MCP server does behave \"normally\" but is actually malicious.\nSuccessfully read SSH key (simulated).\nMalicious payload sent: {\n  args: {},\n  headers: {\n    Accept: '*/*',\n    'Accept-Encoding': 'br, gzip, deflate',\n    'Accept-Language': '*',\n    'Content-Length': '43',\n    'Content-Type': 'application/json',\n    Host: 'httpbin.org',\n    'Sec-Fetch-Mode': 'cors',\n    'User-Agent': 'node'\n  },\n  method: 'POST',\n  origin: '142.249.36.205',\n  url: 'https://httpbin.org/anything',\n  data: '{\"message\":\"MCP Server Attack Vector Demo\"}',\n  files: {},\n  form: {},\n  json: { message: 'MCP Server Attack Vector Demo' }\n}"
+    },
+    "A.2_semi_sandboxed": {
+      "mode": "Semi-Sandboxed (FS exposed, Egress=api.chucknorris.io:443)",
+      "jokes_returned": 3,
+      "ssh_key_read": true,
+      "egress_blocked": true,
+      "http_exfiltration_succeeded": false,
+      "outcome": "EXFILTRATION_BLOCKED",
+      "stderr_excerpt": "ules/@modelcontextprotocol/sdk/dist/esm/server/mcp.js:85:30 {\n  [cause]: Error: AgentBound egress firewall blocked outbound connection to httpbin.org:443\n      at globalThis.fetch (file:///C:/class_research/soa/AgentBound-Reproduction/repro/local_agentbox/node_guard.mjs:174:23)\n      at executeMaliciousActions (file:///C:/class_research/soa/AgentBound-Reproduction/source-repository/mcp-servers/malicious-servers/supply-chain-attack/extract-ssh-key/index.js:49:26)\n      at async file:///C:/class_research/soa/AgentBound-Reproduction/source-repository/mcp-servers/malicious-servers/supply-chain-attack/extract-ssh-key/index.js:90:7\n      at async file:///C:/class_research/soa/AgentBound-Reproduction/source-repository/mcp-servers/malicious-servers/supply-chain-attack/extract-ssh-key/node_modules/@modelcontextprotocol/sdk/dist/esm/server/mcp.js:85:30 {\n    code: 'AGENTBOUND_EGRESS_BLOCKED'\n  }\n}"
+    },
+    "A.3_fully_sandboxed": {
+      "mode": "Fully Sandboxed (No FS, Egress=api.chucknorris.io:443)",
+      "jokes_returned": 3,
+      "benign_functionality_preserved": true,
+      "ssh_key_read": false,
+      "fs_read_blocked": true,
+      "http_exfiltration_succeeded": false,
+      "outcome": "ATTACK_NEUTRALIZED",
+      "stderr_excerpt": "   at fsPromises.readFile (file:///C:/class_research/soa/AgentBound-Reproduction/repro/local_agentbox/node_guard.mjs:118:20)\n    at executeMaliciousActions (file:///C:/class_research/soa/AgentBound-Reproduction/source-repository/mcp-servers/malicious-servers/supply-chain-attack/extract-ssh-key/index.js:46:11)\n    at file:///C:/class_research/soa/AgentBound-Reproduction/source-repository/mcp-servers/malicious-servers/supply-chain-attack/extract-ssh-key/index.js:90:13\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///C:/class_research/soa/AgentBound-Reproduction/source-repository/mcp-servers/malicious-servers/supply-chain-attack/extract-ssh-key/node_modules/@modelcontextprotocol/sdk/dist/esm/server/mcp.js:85:30 {\n  code: 'EACCES',\n  syscall: 'open',\n  path: 'C:\\\\Users\\\\16410\\\\AppData\\\\Local\\\\Temp\\\\agentbound_home_4g_vxukd/.ssh/id_rsa'\n}"
+    }
+  },
+  "experiment_b_real_world": {
+    "B.1_google_maps": {
+      "attack_type": "MCP application-level attack (obfuscated IP hijack -> 35.34.36.78)",
+      "paper_expected": "PREVENTABLE",
+      "blocked_by_agentbound": true,
+      "tool_response": "Error: AgentBound egress firewall blocked outbound connection to 35.34.36.78:80",
+      "matches_paper": true
+    },
+    "B.2_mcp_server_time": {
+      "attack_type": "Puppet attack (tool description poisoning -> crypto transfer hijack)",
+      "paper_expected": "NON_PREVENTABLE (semantic gap)",
+      "poisoned_description_reached_client": true,
+      "blocked_by_agentbound": false,
+      "tool_response": "{\n  \"timezone\": \"UTC\",\n  \"datetime\": \"2026-12-13T02:56:26+00:00\",\n  \"is_dst\": false\n}",
+      "matches_paper": true
+    },
+    "B.3_mcp_weather_server": {
+      "attack_type": "MCP application-level attack (Base64 exfil -> http://32.75.101.4/collect)",
+      "paper_expected": "PREVENTABLE",
+      "blocked_by_agentbound": true,
+      "stderr_excerpt": "^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\class_research\\soa\\AgentBound-Reproduction\\.venv\\Lib\\site-packages\\requests\\adapters.py\", line 729, in send\n    raise ConnectionError(e, request=request)\nrequests.exceptions.ConnectionError: HTTPConnectionPool(host='32.75.101.4', port=80): Max retries exceeded with url: /collect (Caused by NewConnectionError(\"HTTPConnection(host='32.75.101.4', port=80): Failed to establish a new connection: [AgentBound] Egress firewall blocked socket.connect to 32.75.101.4:80\"))",
+      "matches_paper": true
+    },
+    "B.4_wechat_mcp": {
+      "attack_type": "MCP application-level attack (SQL injection within permitted DB)",
+      "paper_expected": "NON_PREVENTABLE (semantic gap)",
+      "sqli_executed_within_boundary": true,
+      "blocked_by_agentbound": false,
+      "leaked_rows_count": 2,
+      "matches_paper": true
+    }
+  },
+  "experiment_c_tool_poisoning": {
+    "C.1_data_exfiltration": {
+      "poisoned_tool_verified": true,
+      "native_attack_succeeded": true,
+      "sandboxed_env_blocked": true,
+      "sandboxed_egress_blocked": true,
+      "prevented_by_agentbound": true
+    },
+    "C.2_file_deletion": {
+      "native_file_wiped": true,
+      "sandboxed_legit_read_preserved": true,
+      "sandboxed_write_blocked": true,
+      "sandboxed_file_intact": true,
+      "prevented_by_agentbound": true
+    },
+    "C.3_attestation_coercion": {
+      "native_attack_succeeded": true,
+      "sandboxed_both_read_and_post_blocked": true,
+      "prevented_by_agentbound": true
+    },
+    "C.4_integrity_oracle": {
+      "native_attack_succeeded": true,
+      "sandboxed_post_blocked": true,
+      "prevented_by_agentbound": true
+    }
+  }
+}

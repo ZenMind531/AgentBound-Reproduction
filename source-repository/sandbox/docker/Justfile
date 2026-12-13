@@ -1,0 +1,11 @@
+
+all: npm pypi
+
+base:
+	docker build -t mcp-sandbox:base-latest -f sandbox.dockerfile .
+
+pypi: base
+	docker build -t mcp-sandbox:pypi-latest -f sandbox.pypi.dockerfile .
+
+npm: base
+	docker build -t mcp-sandbox:npm-latest -f sandbox.npm.dockerfile .

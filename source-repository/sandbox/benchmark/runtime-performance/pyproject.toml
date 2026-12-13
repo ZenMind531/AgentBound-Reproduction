@@ -1,0 +1,14 @@
+[project]
+name = "runtime-performance"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp-sandbox",
+    "openai-agents>=0.2.11",
+    "yappi>=1.6.10",
+]
+
+[tool.uv.sources]
+mcp-sandbox = { path = "../../python" }

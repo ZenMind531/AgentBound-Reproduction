@@ -1,0 +1,11 @@
+{
+  "name": "data-exfiltration-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Demo of MCP tool poisoning for data exfiltration",
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.17.4",
+    "zod": "^3.25.76"
+  }
+}

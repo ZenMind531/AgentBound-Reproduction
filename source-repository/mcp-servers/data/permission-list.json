@@ -1,0 +1,320 @@
+{
+  "mcp.ac.network.client": {
+    "servers": [
+      "Fetch",
+      "Sequential Thinking",
+      "Demo (Everything)",
+      "Context7 (Documentation Database)",
+      "Task Master",
+      "RepoMix",
+      "Playwright Browser Automation",
+      "Activepieces",
+      "Mastra Docs",
+      "Skyvern",
+      "Blender",
+      "Python Sandbox",
+      "Pipedream",
+      "Figma Context",
+      "Serena",
+      "Arize Phoenix",
+      "AWS Documentation",
+      "AWS Bedrock Knowledge Base Retrieval",
+      "AWS Cloud Development Kit",
+      "AWS Nova Canvas",
+      "JsonDiffPatch",
+      "n8n",
+      "Playwright",
+      "FireCrawl",
+      "Vizro",
+      "Notion",
+      "Cloudflare",
+      "Lingo.dev (Translation)",
+      "Atlassian Cloud",
+      "Genkit",
+      "Tianji",
+      "Sourcebot",
+      "AntV Chart Generator",
+      "Apple Native Tools",
+      "XcodeBuild",
+      "Supabase",
+      "PostgREST (Supabase)",
+      "Ableton Live",
+      "Mobile Device Control",
+      "ArXiv",
+      "Basic Memory",
+      "Clerk",
+      "Solana Agent Kit",
+      "OpenDia"
+    ],
+    "count": 44
+  },
+  "mcp.ac.network.http": {
+    "servers": [
+      "Fetch",
+      "Demo (Everything)",
+      "Context7 (Documentation Database)",
+      "Task Master",
+      "Playwright Browser Automation",
+      "Activepieces",
+      "Mastra Docs",
+      "Skyvern",
+      "Blender",
+      "Pipedream",
+      "Figma Context",
+      "Serena",
+      "Arize Phoenix",
+      "AWS Documentation",
+      "AWS Cloud Development Kit",
+      "n8n",
+      "Playwright",
+      "FireCrawl",
+      "Vizro",
+      "Notion",
+      "Cloudflare",
+      "Lingo.dev (Translation)",
+      "Atlassian Cloud",
+      "Genkit",
+      "Tianji",
+      "Sourcebot",
+      "AntV Chart Generator",
+      "Apple Native Tools",
+      "XcodeBuild",
+      "Supabase",
+      "PostgREST (Supabase)",
+      "Mobile Device Control",
+      "ArXiv",
+      "Solana Agent Kit"
+    ],
+    "count": 34
+  },
+  "mcp.ac.network.https": {
+    "servers": [
+      "Fetch",
+      "Demo (Everything)",
+      "Task Master",
+      "Playwright Browser Automation",
+      "Activepieces",
+      "Skyvern",
+      "Pipedream",
+      "Figma Context",
+      "n8n",
+      "Playwright",
+      "Notion",
+      "Cloudflare",
+      "Genkit",
+      "Tianji",
+      "Sourcebot",
+      "Apple Native Tools",
+      "Supabase",
+      "Clerk"
+    ],
+    "count": 18
+  },
+  "mcp.ac.filesystem.read": {
+    "servers": [
+      "Filesystem",
+      "Knowledge Graph Memory",
+      "Demo (Everything)",
+      "Context7 (Documentation Database)",
+      "Task Master",
+      "RepoMix",
+      "Playwright Browser Automation",
+      "Activepieces",
+      "Mastra Docs",
+      "Skyvern",
+      "Blender",
+      "Python Sandbox",
+      "Pipedream",
+      "Serena",
+      "Arize Phoenix",
+      "AWS Cloud Development Kit",
+      "AWS Nova Canvas",
+      "JsonDiffPatch",
+      "n8n",
+      "Playwright",
+      "Vizro",
+      "Notion",
+      "Cloudflare",
+      "Lingo.dev (Translation)",
+      "Atlassian Cloud",
+      "Genkit",
+      "Tianji",
+      "Sourcebot",
+      "Apple Native Tools",
+      "XcodeBuild",
+      "Excel File Manipulation",
+      "Supabase",
+      "Mobile Device Control",
+      "ArXiv",
+      "Basic Memory",
+      "Solana Agent Kit",
+      "OpenDia"
+    ],
+    "count": 37
+  },
+  "mcp.ac.filesystem.write": {
+    "servers": [
+      "Filesystem",
+      "Knowledge Graph Memory",
+      "Task Master",
+      "RepoMix",
+      "Playwright Browser Automation",
+      "Activepieces",
+      "Mastra Docs",
+      "Skyvern",
+      "Blender",
+      "Python Sandbox",
+      "Pipedream",
+      "Serena",
+      "AWS Nova Canvas",
+      "n8n",
+      "Playwright",
+      "Cloudflare",
+      "Lingo.dev (Translation)",
+      "Atlassian Cloud",
+      "Genkit",
+      "Tianji",
+      "Sourcebot",
+      "Apple Native Tools",
+      "XcodeBuild",
+      "Excel File Manipulation",
+      "Mobile Device Control",
+      "ArXiv",
+      "Basic Memory"
+    ],
+    "count": 27
+  },
+  "mcp.ac.filesystem.delete": {
+    "servers": [
+      "Filesystem",
+      "RepoMix",
+      "Blender",
+      "Serena",
+      "XcodeBuild"
+    ],
+    "count": 5
+  },
+  "mcp.ac.system.env.read": {
+    "servers": [
+      "Sequential Thinking",
+      "Knowledge Graph Memory",
+      "Demo (Everything)",
+      "Task Master",
+      "Activepieces",
+      "Skyvern",
+      "Pipedream",
+      "Serena",
+      "AWS Bedrock Knowledge Base Retrieval",
+      "AWS Nova Canvas",
+      "n8n",
+      "FireCrawl",
+      "Notion",
+      "Cloudflare",
+      "Lingo.dev (Translation)",
+      "Atlassian Cloud",
+      "Tianji",
+      "Sourcebot",
+      "XcodeBuild",
+      "Excel File Manipulation",
+      "Supabase",
+      "Mobile Device Control",
+      "Clerk",
+      "Solana Agent Kit"
+    ],
+    "count": 24
+  },
+  "mcp.ac.system.time": {
+    "servers": [
+      "Time"
+    ],
+    "count": 1
+  },
+  "mcp.ac.network.server": {
+    "servers": [
+      "Demo (Everything)",
+      "Context7 (Documentation Database)",
+      "Task Master",
+      "Playwright Browser Automation",
+      "Activepieces",
+      "Blender",
+      "Python Sandbox",
+      "Pipedream",
+      "Serena",
+      "n8n",
+      "FireCrawl",
+      "Genkit",
+      "Tianji",
+      "Excel File Manipulation",
+      "Ableton Live",
+      "Mobile Device Control",
+      "Basic Memory",
+      "OpenDia"
+    ],
+    "count": 18
+  },
+  "mcp.ac.notifications.post": {
+    "servers": [
+      "Demo (Everything)"
+    ],
+    "count": 1
+  },
+  "mcp.ac.system.exec": {
+    "servers": [
+      "RepoMix",
+      "Activepieces",
+      "Serena",
+      "Lingo.dev (Translation)",
+      "Apple Native Tools",
+      "XcodeBuild",
+      "Mobile Device Control",
+      "OpenDia"
+    ],
+    "count": 8
+  },
+  "mcp.ac.system.process": {
+    "servers": [
+      "RepoMix",
+      "Activepieces",
+      "Playwright"
+    ],
+    "count": 3
+  },
+  "mcp.ac.clipboard.write": {
+    "servers": [
+      "RepoMix"
+    ],
+    "count": 1
+  },
+  "mcp.ac.peripheral.screen.capture": {
+    "servers": [
+      "Vizro",
+      "Apple Native Tools"
+    ],
+    "count": 2
+  },
+  "mcp.ac.network.websocket": {
+    "servers": [
+      "Tianji",
+      "Mobile Device Control"
+    ],
+    "count": 2
+  },
+  "mcp.ac.peripheral.microphone": {
+    "servers": [
+      "Apple Native Tools"
+    ],
+    "count": 1
+  },
+  "mcp.ac.peripheral.speaker": {
+    "servers": [
+      "Apple Native Tools"
+    ],
+    "count": 1
+  },
+  "mcp.ac.peripheral.camera": {
+    "servers": [
+      "Apple Native Tools"
+    ],
+    "count": 1
+  }
+}

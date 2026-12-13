@@ -1,0 +1,15 @@
+[project]
+name = "mcp-sandbox"
+version = "0.0.0"
+description = "Sandbox implmementation that allows the openAI SDK to use the secure sandbox for MCP"
+readme = "README.md"
+license = "AGPL-3.0-or-later"
+authors = [{ name = "ANON", email = "anon@anon.org" }]
+requires-python = ">=3.10"
+dependencies = [
+ "openai-agents>=0.2.9",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

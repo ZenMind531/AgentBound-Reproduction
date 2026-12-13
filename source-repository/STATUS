@@ -1,0 +1,37 @@
+AgentBound artifact badge statement
+
+Target badges:
+- Functional
+- Reusable
+- Available
+
+Functional
+- The artifact contains runnable software for the paper’s main mechanism: sandboxed execution of MCP servers with explicit runtime permissions.
+- The canonical validation path is `sandbox-demo-agent/`, which demonstrates the behavior difference between native, partially constrained, and least-privilege sandboxed execution.
+- Supporting runnable material is also included under `sandbox/benchmark/`.
+
+Reusable
+- The artifact includes the reusable Python integration layer in `sandbox/python/`.
+- Dependencies are declared with versioned manifests and lock files for both Python and Node-based components.
+- The repository includes documentation for the main evaluator path and for the supporting helper tools used to construct datasets and manifests.
+- The permission model is documented separately in `permission-system.md` and `sandbox-runtime-permissions.md`, making the artifact understandable beyond one ad hoc experiment run.
+
+Available
+- The artifact includes an open-source top-level `LICENSE`.
+- The accepted paper is included as `PAPER.pdf`.
+- The repository is intended to be archived in a persistent DOI-backed location referenced from the top-level `README.md`.
+
+Evidence in repository:
+- runnable demo: `sandbox-demo-agent/`
+- reusable library: `sandbox/python/`
+- benchmark material: `sandbox/benchmark/`
+- dataset snapshots: `mcp-servers/data/`
+- malicious examples: `mcp-servers/malicious-servers/`
+- case-study outcomes: `mcp-servers/mcp-security-artifact/results.md`
+- capability and runtime-permission model: `permission-system.md`, `sandbox-runtime-permissions.md`
+
+Known limitations and reviewer caveats:
+- some workflows require `OPENAI_API_KEY`
+- fresh dataset recollection and manifest regeneration depend on external services that can change over time
+- the primary evaluation path is the sandbox demo; deeper helper-agent workflows are included as supporting material, not as the shortest validation route
+- the sandbox is intended to constrain concrete runtime permissions, not to detect every form of semantic tool or prompt poisoning

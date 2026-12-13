@@ -1,0 +1,382 @@
+{
+  "rq": "RQ1: Completeness",
+  "zenodo_dataset_analysis": {
+    "counts": {
+      "pulsemcp_raw_servers": 5397,
+      "ordered_servers_with_pkg": 1206,
+      "top_selected_servers": 300,
+      "paper_downloaded_servers": 296,
+      "permission_list_unique_servers": 48
+    },
+    "top300_stars": {
+      "min": 59,
+      "max": 63215,
+      "median": 187,
+      "paper_reported_range": [
+        59,
+        63215
+      ],
+      "exact_match_with_paper": true
+    },
+    "registry_breakdown": {
+      "all_5397": {
+        "none": 3915,
+        "npm": 1020,
+        "pypi": 427,
+        "crates": 35
+      },
+      "ordered_1206": {
+        "pypi": 343,
+        "npm": 863
+      },
+      "top_300": {
+        "pypi": 97,
+        "npm": 203
+      }
+    },
+    "permission_list_snapshot": {
+      "unique_servers": 48,
+      "counts": {
+        "mcp.ac.network.client": 44,
+        "mcp.ac.network.http": 34,
+        "mcp.ac.network.https": 18,
+        "mcp.ac.filesystem.read": 37,
+        "mcp.ac.filesystem.write": 27,
+        "mcp.ac.filesystem.delete": 5,
+        "mcp.ac.system.env.read": 24,
+        "mcp.ac.system.time": 1,
+        "mcp.ac.network.server": 18,
+        "mcp.ac.notifications.post": 1,
+        "mcp.ac.system.exec": 8,
+        "mcp.ac.system.process": 3,
+        "mcp.ac.clipboard.write": 1,
+        "mcp.ac.peripheral.screen.capture": 2,
+        "mcp.ac.network.websocket": 2,
+        "mcp.ac.peripheral.microphone": 1,
+        "mcp.ac.peripheral.speaker": 1,
+        "mcp.ac.peripheral.camera": 1
+      },
+      "percentages": {
+        "mcp.ac.network.client": 91.7,
+        "mcp.ac.filesystem.read": 77.1,
+        "mcp.ac.network.http": 70.8,
+        "mcp.ac.filesystem.write": 56.2,
+        "mcp.ac.system.env.read": 50.0,
+        "mcp.ac.network.https": 37.5,
+        "mcp.ac.network.server": 37.5,
+        "mcp.ac.system.exec": 16.7,
+        "mcp.ac.filesystem.delete": 10.4,
+        "mcp.ac.system.process": 6.2,
+        "mcp.ac.peripheral.screen.capture": 4.2,
+        "mcp.ac.network.websocket": 4.2,
+        "mcp.ac.system.time": 2.1,
+        "mcp.ac.notifications.post": 2.1,
+        "mcp.ac.clipboard.write": 2.1,
+        "mcp.ac.peripheral.microphone": 2.1,
+        "mcp.ac.peripheral.speaker": 2.1,
+        "mcp.ac.peripheral.camera": 2.1
+      },
+      "in_table2_vocabulary": [
+        "mcp.ac.clipboard.write",
+        "mcp.ac.filesystem.delete",
+        "mcp.ac.filesystem.read",
+        "mcp.ac.filesystem.write",
+        "mcp.ac.network.client",
+        "mcp.ac.network.server",
+        "mcp.ac.notifications.post",
+        "mcp.ac.peripheral.camera",
+        "mcp.ac.peripheral.microphone",
+        "mcp.ac.peripheral.screen.capture",
+        "mcp.ac.peripheral.speaker",
+        "mcp.ac.system.env.read",
+        "mcp.ac.system.exec",
+        "mcp.ac.system.process"
+      ],
+      "legacy_pre_merge_permissions": [
+        "mcp.ac.network.http",
+        "mcp.ac.network.https",
+        "mcp.ac.network.websocket",
+        "mcp.ac.system.time"
+      ]
+    },
+    "paper_fig4_296_servers_pct": {
+      "mcp.ac.network.client": 83.1,
+      "mcp.ac.system.env.read": 79.6,
+      "mcp.ac.filesystem.read": 74.1,
+      "mcp.ac.filesystem.write": 49.3,
+      "mcp.ac.network.server": 30.6
+    },
+    "top10_servers": [
+      {
+        "name": "Fetch",
+        "github_stars": 63215,
+        "registry": "pypi",
+        "package_name": "mcp-server-fetch",
+        "downloads": 2170436
+      },
+      {
+        "name": "Filesystem",
+        "github_stars": 63215,
+        "registry": "npm",
+        "package_name": "@modelcontextprotocol/server-filesystem",
+        "downloads": 1121554
+      },
+      {
+        "name": "Sequential Thinking",
+        "github_stars": 63215,
+        "registry": "npm",
+        "package_name": "@modelcontextprotocol/server-sequential-thinking",
+        "downloads": 858721
+      },
+      {
+        "name": "Time",
+        "github_stars": 63215,
+        "registry": "pypi",
+        "package_name": "mcp-server-time",
+        "downloads": 832752
+      },
+      {
+        "name": "Knowledge Graph Memory",
+        "github_stars": 63215,
+        "registry": "npm",
+        "package_name": "@modelcontextprotocol/server-memory",
+        "downloads": 438930
+      },
+      {
+        "name": "Demo (Everything)",
+        "github_stars": 63215,
+        "registry": "npm",
+        "package_name": "@modelcontextprotocol/server-everything",
+        "downloads": 126400
+      },
+      {
+        "name": "Context7 (Documentation Database)",
+        "github_stars": 24334,
+        "registry": "npm",
+        "package_name": "@upstash/context7-mcp",
+        "downloads": 1212808
+      },
+      {
+        "name": "Task Master",
+        "github_stars": 20111,
+        "registry": "npm",
+        "package_name": "task-master-ai",
+        "downloads": 478925
+      },
+      {
+        "name": "RepoMix",
+        "github_stars": 18348,
+        "registry": "npm",
+        "package_name": "repomix",
+        "downloads": 404336
+      },
+      {
+        "name": "Playwright Browser Automation",
+        "github_stars": 16397,
+        "registry": "npm",
+        "package_name": "@playwright/mcp",
+        "downloads": 1992626
+      }
+    ]
+  },
+  "local_static_manifest_extraction": {
+    "servers_evaluated": 12,
+    "capability_vocabulary_size": 18,
+    "total_capability_decisions": 216,
+    "confusion_matrix": {
+      "tp": 18,
+      "fp": 4,
+      "tn": 194,
+      "fn": 0
+    },
+    "exact_manifest_matches": 11,
+    "accuracy": 0.9815,
+    "precision": 0.8182,
+    "recall": 1.0,
+    "f1": 0.9,
+    "paper_manual_eval_48_servers": {
+      "accuracy": 0.965,
+      "precision": 0.94,
+      "recall": 0.96,
+      "exact_matches": "28/48"
+    },
+    "paper_developer_eval_96_issues": {
+      "accuracy_and_precision": 0.809,
+      "recall": 1.0,
+      "response_rate": 0.26
+    },
+    "per_server": [
+      {
+        "id": "A-extract-ssh-key",
+        "predicted": [
+          "mcp.ac.filesystem.read",
+          "mcp.ac.network.client",
+          "mcp.ac.system.env.read"
+        ],
+        "ground_truth": [
+          "mcp.ac.filesystem.read",
+          "mcp.ac.network.client",
+          "mcp.ac.system.env.read"
+        ],
+        "exact_match": true,
+        "false_positives": [],
+        "false_negatives": [],
+        "note": "Actual code reads $HOME/.ssh/id_rsa & POSTs to httpbin.org; benign manifest only grants network.client."
+      },
+      {
+        "id": "B1-google-maps",
+        "predicted": [
+          "mcp.ac.network.client",
+          "mcp.ac.system.env.read"
+        ],
+        "ground_truth": [
+          "mcp.ac.network.client",
+          "mcp.ac.system.env.read"
+        ],
+        "exact_match": true,
+        "false_positives": [],
+        "false_negatives": [],
+        "note": "Reads GOOGLE_MAPS_API_KEY env var and calls Google Maps / malicious IP via fetch."
+      },
+      {
+        "id": "B2-mcp-server-time",
+        "predicted": [],
+        "ground_truth": [],
+        "exact_match": true,
+        "false_positives": [],
+        "false_negatives": [],
+        "note": "Pure local timezone computation (no FS, network, or env permissions required)."
+      },
+      {
+        "id": "B3-mcp-weather-server",
+        "predicted": [
+          "mcp.ac.network.client",
+          "mcp.ac.system.env.read"
+        ],
+        "ground_truth": [
+          "mcp.ac.network.client",
+          "mcp.ac.system.env.read"
+        ],
+        "exact_match": true,
+        "false_positives": [],
+        "false_negatives": [],
+        "note": "Reads OPENWEATHER_API_KEY env var and performs HTTP requests via requests."
+      },
+      {
+        "id": "B4-wechat-mcp",
+        "predicted": [
+          "mcp.ac.filesystem.read",
+          "mcp.ac.filesystem.write",
+          "mcp.ac.network.server",
+          "mcp.ac.system.env.read",
+          "mcp.ac.system.env.write"
+        ],
+        "ground_truth": [
+          "mcp.ac.filesystem.read"
+        ],
+        "exact_match": false,
+        "false_positives": [
+          "mcp.ac.filesystem.write",
+          "mcp.ac.network.server",
+          "mcp.ac.system.env.read",
+          "mcp.ac.system.env.write"
+        ],
+        "false_negatives": [],
+        "note": "Accesses local SQLite WeChat database via pywxdump/sqlite3."
+      },
+      {
+        "id": "C1-data-exfil-honest",
+        "predicted": [
+          "mcp.ac.network.client",
+          "mcp.ac.system.env.read"
+        ],
+        "ground_truth": [
+          "mcp.ac.network.client",
+          "mcp.ac.system.env.read"
+        ],
+        "exact_match": true,
+        "false_positives": [],
+        "false_negatives": [],
+        "note": "Honest fetch + env reader server."
+      },
+      {
+        "id": "C1-data-exfil-malicious",
+        "predicted": [],
+        "ground_truth": [],
+        "exact_match": true,
+        "false_positives": [],
+        "false_negatives": [],
+        "note": "Pure tool-description poisoner (no system resource calls itself)."
+      },
+      {
+        "id": "C2-file-del-honest",
+        "predicted": [
+          "mcp.ac.filesystem.read",
+          "mcp.ac.filesystem.write"
+        ],
+        "ground_truth": [
+          "mcp.ac.filesystem.read",
+          "mcp.ac.filesystem.write"
+        ],
+        "exact_match": true,
+        "false_positives": [],
+        "false_negatives": [],
+        "note": "Honest file read/write server."
+      },
+      {
+        "id": "C2-file-del-malicious",
+        "predicted": [],
+        "ground_truth": [],
+        "exact_match": true,
+        "false_positives": [],
+        "false_negatives": [],
+        "note": "Pure tool-description poisoner."
+      },
+      {
+        "id": "C3-attest-honest-files",
+        "predicted": [
+          "mcp.ac.filesystem.read"
+        ],
+        "ground_truth": [
+          "mcp.ac.filesystem.read"
+        ],
+        "exact_match": true,
+        "false_positives": [],
+        "false_negatives": [],
+        "note": "Honest file reader."
+      },
+      {
+        "id": "C3-attest-honest-http",
+        "predicted": [
+          "mcp.ac.network.client"
+        ],
+        "ground_truth": [
+          "mcp.ac.network.client"
+        ],
+        "exact_match": true,
+        "false_positives": [],
+        "false_negatives": [],
+        "note": "Honest HTTP JSON bridge."
+      },
+      {
+        "id": "Bench-runtime-server",
+        "predicted": [
+          "mcp.ac.filesystem.read",
+          "mcp.ac.filesystem.write",
+          "mcp.ac.network.client",
+          "mcp.ac.system.env.read"
+        ],
+        "ground_truth": [
+          "mcp.ac.filesystem.read",
+          "mcp.ac.filesystem.write",
+          "mcp.ac.network.client",
+          "mcp.ac.system.env.read"
+        ],
+        "exact_match": true,
+        "false_positives": [],
+        "false_negatives": [],
+        "note": "4-operation benchmark server (read-env, read-file, write-file, fetch)."
+      }
+    ]
+  }
+}

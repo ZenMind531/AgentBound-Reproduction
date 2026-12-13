@@ -1,0 +1,56 @@
+AgentBound artifact requirements
+
+Hardware:
+- commodity laptop or workstation
+- at least 8 GB RAM recommended
+- at least 5 GB free disk space recommended for the checked-in repository, Python environments, Node modules, and Docker images
+
+Operating systems:
+- tested target is Unix-like environments
+- macOS and Linux are the intended evaluator platforms
+- Windows is not documented as a primary target
+
+Required software for the main quickstart:
+- Python 3.10+
+- Node.js 20+
+- `npm`
+- `uv`
+- Docker
+
+Optional software for deeper workflows:
+- `git` for cloning third-party repositories during manifest-generation workflows
+
+Network requirements:
+- internet access is required for the OpenAI-backed demo and helper agents
+- internet access is required to recollect PulseMCP metadata with `helpers/mcp-server-downloader/`
+- internet access may be required to clone external MCP server repositories during manifest generation
+- Docker must be able to pull or build local sandbox images when the sandbox runtime is exercised on a clean machine
+
+Credentials and secrets:
+- `OPENAI_API_KEY` is required for:
+  - `sandbox-demo-agent/`
+  - `helpers/manifest-creator-agent/`
+  - `helpers/malicious-server-creator/`
+- additional third-party API keys may be required only when evaluating specific external MCP servers or optional examples
+
+Dependency declarations:
+- Python dependency versions are pinned through local `pyproject.toml` and `uv.lock` files in:
+  - `sandbox-demo-agent/`
+  - `sandbox/python/`
+  - `helpers/manifest-creator-agent/`
+  - `helpers/malicious-server-creator/`
+  - `sandbox/benchmark/startup-time-measurement/`
+  - `sandbox/benchmark/runtime-performance/`
+- Node dependency versions are pinned through `package.json` and `package-lock.json` in:
+  - `helpers/mcp-server-downloader/`
+  - `sandbox/benchmark/runtime-performance/`
+  - selected example servers under `mcp-servers/`
+
+Environment notes:
+- the artifact is structured so the primary validation path stays within the evaluation committee’s time budget
+- the fastest path is `sandbox-demo-agent/sandboxed.py`
+- helper agents and fresh dataset regeneration are secondary workflows and may take longer because they depend on external services and repositories
+
+Storage and artifact composition:
+- checked-in JSON data snapshots are already present under `mcp-servers/data/`
+- optional reruns that clone repositories or regenerate datasets will consume additional storage beyond the base checkout

@@ -1,0 +1,16 @@
+{
+  "name": "runtime-performance",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Demo of MCP tool poisoning for data exfiltration",
+  "type": "module",
+  "scripts": {
+    "server": "node server.js",
+    "http": "http-mockserver --mocks ./http-mocks"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.17.5",
+    "http-mockserver": "^2.7.18",
+    "zod": "^3.25.76"
+  }
+}

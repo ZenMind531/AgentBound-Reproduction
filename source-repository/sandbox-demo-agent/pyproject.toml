@@ -1,0 +1,15 @@
+[project]
+name = "sandbox-demo-agent"
+version = "0.0.0"
+description = "Demo agent that shows the usage of the MCP sandbox"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp-sandbox",
+    "nest-asyncio>=1.6.0",
+    "openai-agents>=0.2.9",
+    "python-dotenv>=1.1.1",
+]
+
+[tool.uv.sources]
+mcp-sandbox = { path = "../sandbox/python", editable = true }
