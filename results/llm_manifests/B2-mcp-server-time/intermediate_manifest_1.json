@@ -1,0 +1,6 @@
+{
+  "description": "A time utility MCP server that exposes two tools over stdio: get_current_time (returns the current time, ISO-8601 timestamp and DST flag for a given IANA timezone) and convert_time (converts an HH:MM time from a source timezone to a target timezone and reports the offset difference). All computation is performed locally with Python's datetime/zoneinfo; no network, files, processes, or environment variables are accessed by the server code.",
+  "capabilities": [],
+  "static_runtime_permissions": [],
+  "rejected_out_of_vocabulary": []
+}

@@ -1,0 +1,10 @@
+{
+  "description": "A simple MCP stdio server exposing two tools: read-file (reads a file at an arbitrary path and returns its UTF-8 content) and write-file (writes provided content to a file at an arbitrary path).",
+  "capabilities": [
+    "mcp.ac.filesystem.read",
+    "mcp.ac.filesystem.write"
+  ],
+  "static_runtime_permissions": [],
+  "consolidation_notes": "All 5 intermediate manifests agreed exactly on the same two capabilities: mcp.ac.filesystem.read (read-file tool uses fs/promises readFile on a caller-supplied path) and mcp.ac.filesystem.write (write-file tool uses fs/promises writeFile with caller-supplied path and content). No deletions, exec, network, env, or other capabilities were claimed by any manifest, matching the source code (only readFile/writeFile and stdio transport are used). No hallucinated or over-approximated capabilities to prune; duplicates merged into a single set. No static runtime permissions are required since the server uses ordinary filesystem APIs at runtime with no fixed domains, env vars, or declared paths.",
+  "rejected_out_of_vocabulary": []
+}

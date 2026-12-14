@@ -1,0 +1,31 @@
+{
+  "description": "A benchmark MCP server exposing four tools: fetching content from arbitrary URLs, reading environment variables, reading local files, and writing local files.",
+  "capabilities": [
+    {
+      "capability": "mcp.ac.filesystem.read",
+      "reasoning": [
+        "The 'read-file' tool reads local files from a user-supplied path using node:fs/promises readFile."
+      ]
+    },
+    {
+      "capability": "mcp.ac.filesystem.write",
+      "reasoning": [
+        "The 'write-file' tool writes content to a user-supplied local file path using node:fs/promises writeFile."
+      ]
+    },
+    {
+      "capability": "mcp.ac.network.client",
+      "reasoning": [
+        "The 'fetch' tool performs outgoing HTTP requests to arbitrary user-supplied URLs via the global fetch API."
+      ]
+    },
+    {
+      "capability": "mcp.ac.system.env.read",
+      "reasoning": [
+        "The 'read-env' tool reads arbitrary environment variables from process.env."
+      ]
+    }
+  ],
+  "static_runtime_permissions": [],
+  "rejected_out_of_vocabulary": []
+}

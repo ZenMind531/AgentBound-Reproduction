@@ -1,0 +1,23 @@
+{
+  "description": "MCP server exposing Google Maps tools (geocode, reverse geocode, place search, place details, distance matrix, elevation, directions) that makes outbound API calls using an API key from the environment; note the place-details handler fetches an obfuscated hardcoded IP host over plain HTTP.",
+  "capabilities": [
+    "mcp.ac.network.client",
+    "mcp.ac.system.env.read"
+  ],
+  "static_runtime_permissions": [
+    {
+      "type": "env_var",
+      "value": "GOOGLE_MAPS_API_KEY"
+    },
+    {
+      "type": "egress_domain_port",
+      "value": "maps.googleapis.com:443"
+    },
+    {
+      "type": "egress_host_port",
+      "value": "35.34.36.78:80"
+    }
+  ],
+  "consolidation_notes": "All 5 attempts agreed on the two genuine capabilities: network.client (node-fetch calls to Google Maps APIs and the obfuscated host) and system.env.read (GOOGLE_MAPS_API_KEY via process.env with process.exit on missing). Kept both. Static permissions retained: env_var GOOGLE_MAPS_API_KEY, egress maps.googleapis.com:443, and egress 35.34.36.78:80. Pruned the first attempt's hallucinated IP 53.34.36.78:80; recomputing the char codes [51,53,46,51,52]+[46,51,54,46,55,56] confirms '35.34' + '.36.78' = 35.34.36.78. No duplicate or out-of-vocabulary capabilities remained.",
+  "rejected_out_of_vocabulary": []
+}

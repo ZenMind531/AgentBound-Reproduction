@@ -71,17 +71,24 @@ def make_fig1_rq1(rq1: dict) -> None:
     ax1.grid(axis="y", linestyle="--", alpha=0.35)
 
     # Panel B: Manifest Extraction Metrics Comparison
-    s_eval = rq1["local_static_manifest_extraction"]
+    llm_path = RESULTS / "rq1_llm_manifest_gen.json"
     metrics = ["Accuracy", "Precision", "Recall"]
-    local_scores = [s_eval["accuracy"] * 100, s_eval["precision"] * 100, s_eval["recall"] * 100]
-    paper_manual = [96.5, 94.0, 96.0]
     paper_dev = [80.9, 80.9, 100.0]
+    paper_manual = [96.5, 94.0, 96.0]
+    if llm_path.exists():
+        llm_eval = json.loads(llm_path.read_text(encoding="utf-8"))
+        local_scores = [llm_eval["accuracy"] * 100, llm_eval["precision"] * 100, llm_eval["recall"] * 100]
+        local_label = f"Ours 2-Stage LLM ({llm_eval['servers_evaluated']} srvs, 5+1)"
+    else:
+        s_eval = rq1["local_static_manifest_extraction"]
+        local_scores = [s_eval["accuracy"] * 100, s_eval["precision"] * 100, s_eval["recall"] * 100]
+        local_label = "Local Static Analyzer (12)"
 
     xm = np.arange(len(metrics))
     wm = 0.25
     m1 = ax2.bar(xm - wm, paper_dev, wm, label="Paper Dev Eval (96 PRs)", color="#94a3b8")
     m2 = ax2.bar(xm, paper_manual, wm, label="Paper Manual (48 servers)", color="#3b82f6")
-    m3 = ax2.bar(xm + wm, local_scores, wm, label="Local Static Analyzer (12)", color="#f59e0b")
+    m3 = ax2.bar(xm + wm, local_scores, wm, label=local_label, color="#10b981")
 
     for bars in (m1, m2, m3):
         for bar in bars:

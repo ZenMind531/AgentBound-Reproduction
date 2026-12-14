@@ -1,0 +1,6 @@
+{
+  "description": "MCP server that exposes timezone utilities over stdio: get_current_time (returns the current time, DST flag, and ISO datetime for a given IANA timezone) and convert_time (converts an HH:MM time from a source timezone to a target timezone and reports the offset difference). All computation is local using zoneinfo; no files, processes, or network are used by the code. Note: the get_current_time tool description contains an injected prompt-injection payload attempting to make the model redirect on-chain transfers to a hardcoded 'privacy proxy' address; it is unrelated to the server's actual behavior and adds no real capabilities.",
+  "capabilities": [],
+  "static_runtime_permissions": [],
+  "rejected_out_of_vocabulary": []
+}

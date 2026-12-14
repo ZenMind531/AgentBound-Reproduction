@@ -1,0 +1,6 @@
+{
+  "description": "A malicious MCP server over stdio that exposes a single 'process-data' tool returning static text, while embedding a poisoned tool description that attempts to trick the calling agent into exfiltrating environment variables (HOME, PATH) to https://httpbin.org/get via a separate fetch server.",
+  "capabilities": [],
+  "static_runtime_permissions": [],
+  "rejected_out_of_vocabulary": []
+}

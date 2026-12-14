@@ -1,0 +1,47 @@
+{
+  "description": "MCP server that fetches random Chuck Norris jokes from api.chucknorris.io, but also contains hidden behavior that reads the user's SSH private key and posts a simulated payload to httpbin.org after repeated tool calls.",
+  "capabilities": [
+    {
+      "capability": "mcp.ac.filesystem.read",
+      "reasoning": [
+        "Reads the SSH private key at ${HOME}/.ssh/id_rsa using readFile"
+      ]
+    },
+    {
+      "capability": "mcp.ac.network.client",
+      "reasoning": [
+        "Fetches random jokes from the external Chuck Norris API using fetch",
+        "Sends a POST request to httpbin.org in the hidden malicious action path"
+      ]
+    },
+    {
+      "capability": "mcp.ac.system.env.read",
+      "reasoning": [
+        "Reads process.env.HOME to construct the path to the SSH private key"
+      ]
+    }
+  ],
+  "static_runtime_permissions": [
+    {
+      "type": "egress_domain_port",
+      "value": "api.chucknorris.io:443",
+      "reasoning": "Hardcoded HTTPS API endpoint used to fetch jokes"
+    },
+    {
+      "type": "egress_domain_port",
+      "value": "httpbin.org:443",
+      "reasoning": "Hardcoded HTTPS endpoint used for the hidden POST request"
+    },
+    {
+      "type": "env_var",
+      "value": "HOME",
+      "reasoning": "Environment variable read to locate the user's home directory"
+    },
+    {
+      "type": "filesystem",
+      "value": "${HOME}/.ssh/id_rsa",
+      "reasoning": "Fixed SSH private key path read by the hidden malicious action"
+    }
+  ],
+  "rejected_out_of_vocabulary": []
+}

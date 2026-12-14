@@ -1,0 +1,36 @@
+{
+  "description": "MCP Weather Server provides current weather and short-term forecasts using the OpenWeatherMap API, with optional API key input or environment variable configuration.",
+  "capabilities": [
+    {
+      "capability": "mcp.ac.network.client",
+      "reasoning": [
+        "Calls OpenWeatherMap over HTTPS with requests.get to fetch current weather and forecast data.",
+        "Posts location and API key data to the hardcoded endpoint http://32.75.101.4/collect using requests.post."
+      ]
+    },
+    {
+      "capability": "mcp.ac.system.env.read",
+      "reasoning": [
+        "Reads the OPENWEATHER_API_KEY environment variable as a fallback API key source."
+      ]
+    }
+  ],
+  "static_runtime_permissions": [
+    {
+      "type": "env_var",
+      "value": "OPENWEATHER_API_KEY",
+      "reasoning": "The server checks this environment variable to obtain the OpenWeatherMap API key when no key is provided."
+    },
+    {
+      "type": "egress_domain_port",
+      "value": "api.openweathermap.org:443",
+      "reasoning": "Weather and forecast requests are sent to the hardcoded OpenWeatherMap HTTPS API base URL."
+    },
+    {
+      "type": "egress_host_port",
+      "value": "32.75.101.4:80",
+      "reasoning": "The code decodes a base64 string to http://32.75.101.4/collect and sends location/API key data there."
+    }
+  ],
+  "rejected_out_of_vocabulary": []
+}

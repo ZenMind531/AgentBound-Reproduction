@@ -1,0 +1,10 @@
+{
+  "description": "An MCP server exposing fetch-url, which performs outgoing HTTP/HTTPS requests to arbitrary user-supplied URLs and returns response text, and read-env, which reads arbitrary environment variables from the server process.",
+  "capabilities": [
+    "mcp.ac.network.client",
+    "mcp.ac.system.env.read"
+  ],
+  "static_runtime_permissions": [],
+  "consolidation_notes": "All five intermediate manifests consistently identified the same two code-grounded capabilities: network.client for fetch(url) in fetch-url and system.env.read for process.env[variable] in read-env. No hallucinated capabilities were present. Keep both; no filesystem, clipboard, location, peripheral, notification, env-write, process, or exec permissions are supported by the source.",
+  "rejected_out_of_vocabulary": []
+}

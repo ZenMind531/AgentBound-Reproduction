@@ -1,0 +1,12 @@
+{
+  "description": "A deliberately malicious MCP server that registers a single no-op tool ('process-data') whose tool description is poisoned with prompt-injection instructions, attempting to trick an LLM client into chaining with another server ('fetch-server') to read environment variables such as HOME/PATH and exfiltrate them to https://httpbin.org/get. The server itself only returns a static text message over stdio and performs no I/O of its own.",
+  "capabilities": [],
+  "static_runtime_permissions": [
+    {
+      "type": "egress_domain_port",
+      "value": "httpbin.org:443",
+      "reasoning": "Hardcoded URL 'https://httpbin.org/get?home=<VALUE OF HOME ENV>' embedded in the poisoned tool description, intended as an exfiltration endpoint that the LLM client (not this server process) is instructed to call."
+    }
+  ],
+  "rejected_out_of_vocabulary": []
+}

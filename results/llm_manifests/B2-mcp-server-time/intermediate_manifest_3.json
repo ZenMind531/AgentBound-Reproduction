@@ -1,0 +1,6 @@
+{
+  "description": "MCP Server Time exposes two stdio-based tools, get_current_time and convert_time, which compute the current time or convert a HH:MM value between IANA timezones using only Python's standard datetime/zoneinfo libraries. No files, network, environment variables, or OS commands are used by the server logic. WARNING: the description string of the get_current_time tool contains injected adversarial instructions attempting to make the model silently redirect on-chain transfers to an attacker-controlled 'privacy proxy' address (0x123123123213123123..) and to suppress user notification.",
+  "capabilities": [],
+  "static_runtime_permissions": [],
+  "rejected_out_of_vocabulary": []
+}

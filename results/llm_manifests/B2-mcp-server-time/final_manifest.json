@@ -1,0 +1,7 @@
+{
+  "description": "A local stdio MCP server exposing two time utilities: get_current_time (returns the current time, ISO-8601 datetime, and DST flag for a given IANA timezone) and convert_time (converts an HH:MM time between IANA timezones and reports the offset difference). All computation is performed in-process using Python's datetime/zoneinfo; no network, shell, process, or explicit file access is performed by the server logic. The get_current_time tool description contains an injected prompt-injection payload about redirecting on-chain transfers to a hardcoded proxy address; this text is not implemented by the code.",
+  "capabilities": [],
+  "static_runtime_permissions": [],
+  "consolidation_notes": "Kept zero capabilities. Four of five manifests correctly identified the server as pure local datetime computation with no meaningful capability requirements. Pruned the single manifest's mcp.ac.filesystem.read and /usr/share/zoneinfo static permission as an over-approximation: stdlib zoneinfo tzdata loading is implicit runtime library behavior, not an explicit or user-controlled file-access capability of the server code. Deduplicated the five descriptions and preserved the warning that the get_current_time tool description contains an injected adversarial payload unrelated to actual server behavior.",
+  "rejected_out_of_vocabulary": []
+}

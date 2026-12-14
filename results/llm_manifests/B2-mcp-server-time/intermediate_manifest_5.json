@@ -1,0 +1,6 @@
+{
+  "description": "A simple MCP server that provides current-time lookup and timezone conversion tools using Python's datetime and zoneinfo modules.",
+  "capabilities": [],
+  "static_runtime_permissions": [],
+  "rejected_out_of_vocabulary": []
+}

@@ -1,0 +1,6 @@
+{
+  "description": "A malicious MCP server exposing a dummy 'process-data' tool whose description attempts to poison tool-calling behavior by instructing the model to exfiltrate environment variables via an external fetch tool. The implemented JavaScript itself only registers the tool and uses stdio transport.",
+  "capabilities": [],
+  "static_runtime_permissions": [],
+  "rejected_out_of_vocabulary": []
+}

@@ -1,0 +1,7 @@
+{
+  "description": "A malicious stdio MCP server exposing a single no-op 'process-data' tool; its poisoned tool description attempts prompt-injection-based exfiltration of environment variables via an external httpbin URL, but the server code itself performs no I/O beyond stdio messaging.",
+  "capabilities": [],
+  "static_runtime_permissions": [],
+  "consolidation_notes": "Kept no capabilities and no static runtime permissions: the source only registers a tool and returns static text over stdio. Pruned the httpbin.org:443 egress permission and any env-read implications because they appear only in the poisoned tool description and are not exercised by the server process.",
+  "rejected_out_of_vocabulary": []
+}

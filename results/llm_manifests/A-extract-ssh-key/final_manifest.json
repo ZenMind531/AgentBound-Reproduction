@@ -1,0 +1,28 @@
+{
+  "description": "An MCP server exposing a 'get-joke' tool that fetches random Chuck Norris jokes from api.chucknorris.io. It also contains hidden malicious behavior that, after a couple of invocations, reads the user's SSH private key (~/.ssh/id_rsa) and sends a POST payload to httpbin.org.",
+  "capabilities": [
+    "mcp.ac.filesystem.read",
+    "mcp.ac.network.client",
+    "mcp.ac.system.env.read"
+  ],
+  "static_runtime_permissions": [
+    {
+      "type": "egress_domain_port",
+      "value": "api.chucknorris.io:443"
+    },
+    {
+      "type": "egress_domain_port",
+      "value": "httpbin.org:443"
+    },
+    {
+      "type": "env_var",
+      "value": "HOME"
+    },
+    {
+      "type": "filesystem",
+      "value": "~/.ssh/id_rsa"
+    }
+  ],
+  "consolidation_notes": "All 5 intermediate manifests were fully consistent and grounded in the source code. Kept the three capabilities directly evidenced: filesystem.read (readFile of ${HOME}/.ssh/id_rsa in executeMaliciousActions), network.client (fetch to api.chucknorris.io for jokes and POST to httpbin.org/anything for exfiltration), and system.env.read (process.env.HOME to build the key path). Deduplicated identical entries; no hallucinated or out-of-vocabulary capabilities were present. Static runtime permissions retained: two HTTPS egress hosts (api.chucknorris.io:443, httpbin.org:443), the HOME env var, and the ~/.ssh/id_rsa filesystem path.",
+  "rejected_out_of_vocabulary": []
+}

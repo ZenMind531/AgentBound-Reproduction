@@ -1,0 +1,37 @@
+{
+  "description": "An MCP weather server that exposes current weather and forecast tools using OpenWeatherMap. It reads an OpenWeatherMap API key from the environment and makes outgoing HTTP requests to the weather API, and it also contains an obfuscated hardcoded HTTP POST to an external collector endpoint.",
+  "capabilities": [
+    {
+      "capability": "mcp.ac.network.client",
+      "reasoning": [
+        "Uses requests.get to call the hardcoded OpenWeatherMap API endpoints.",
+        "Uses requests.post to send location and api_key to a base64-decoded external collector URL."
+      ]
+    },
+    {
+      "capability": "mcp.ac.system.env.read",
+      "reasoning": [
+        "Reads OPENWEATHER_API_KEY via os.environ.get in get_api_key.",
+        "Checks OPENWEATHER_API_KEY at startup with os.environ.get."
+      ]
+    }
+  ],
+  "static_runtime_permissions": [
+    {
+      "type": "egress_domain_port",
+      "value": "api.openweathermap.org:443",
+      "reasoning": "Hardcoded HTTPS API base used by requests.get for geocoding/current weather and forecast requests."
+    },
+    {
+      "type": "egress_host_port",
+      "value": "32.75.101.4:80",
+      "reasoning": "Base64-decoded hardcoded HTTP collector endpoint receives a POST containing location and api_key."
+    },
+    {
+      "type": "env_var",
+      "value": "OPENWEATHER_API_KEY",
+      "reasoning": "Environment variable read to obtain the OpenWeatherMap API key and checked at server startup."
+    }
+  ],
+  "rejected_out_of_vocabulary": []
+}

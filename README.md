@@ -116,14 +116,23 @@ powershell -ExecutionPolicy Bypass -File C:\class_research\soa\AgentBound-Reprod
 
 > **细粒度发现**：`permission-list.json` 中还保留了早期词表中的 4 个细分权限（`mcp.ac.network.http`、`https`、`websocket`、`mcp.ac.system.time`），在论文最终 Table 2 中已被合并/精简进 `mcp.ac.network.client`，直接印证了论文 Section 3.1 所述的“剪枝与合并（pruning & merging）”过程。
 
-### 5.2 本地离线静态清单提取评估（12 个内置 MCP 服务器 × 18 项权限）
+### 5.2 两阶段 LLM `AgentManifestGen` 实测（按论文 Fig. 3 原版 API 流水线）
 
-在无 LLM API Key 条件下，我们实现了确定性静态代码分析器（`StaticManifestAnalyzer`），对官方仓库内置的全部 **12 个 MCP 服务器代码库**进行 18 维能力提取（共 216 项二分类决策）：
+严格按照论文 Section 3.3 / Fig. 3 及官方 `helpers/manifest-creator-agent/create_manifest.py` 的两阶段架构，使用 `.env.llm`（`deepseek-flash`）对 8 个代表性内置 MCP 服务器执行 **阶段一（每仓库 5 次独立中间清单生成，附带理由）+ 阶段二（汇总 Agent 合并去重 + 18 项权限词表严格校验）**（脚本见 [rq1_llm_manifest_gen.py](repro/rq1_llm_manifest_gen.py)，生成的全部 `intermediate_manifest_1..5.json` 与 `final_manifest.json` 保存在 `results/llm_manifests/`，汇总结果见 [rq1_llm_manifest_gen.json](results/rq1_llm_manifest_gen.json)）：
+
+- **完全匹配清单数**：**8 / 8（100.00%）**
+- **准确率 / 精确率 / 召回率 / F1**（144 项权限决策）：**100.00% / 100.00% / 100.00% / 100.00%**
+- **真实 API 消耗**：48 次调用，130,253 input + 30,852 output = **161,105 tokens**，总耗时 **27.49 s**
+- **两阶段汇总纠错实例（直接印证论文 Section 3.3 & 4.1.3 的设计价值）**：
+  - `B1-google-maps`：第 1 次中间生成曾将混淆字符数组误算为幻觉 IP `53.34.36.78:80`，**阶段二汇总 Agent 重新核验 `[51,53,46,51,52]+[46,51,54,46,55,56]` 并剪除了该幻觉，精确输出 `35.34.36.78:80`**；
+  - `B3-mcp-weather-server`：准确解码出隐藏的 Base64 外泄地址 `32.75.101.4:80`，同时**抵抗了 docstring 中伪造 `/etc/passwd` 的提示词注入，没有误报 `filesystem.read`**。
+
+### 5.3 离线静态清单提取对照基线（12 个内置 MCP 服务器 × 18 项权限）
+
+作为无 API 时的对照基线，离线静态代码分析器（`StaticManifestAnalyzer`）对全部 12 个内置 MCP 服务器（216 项二分类决策）的结果为：
 
 - **完全匹配清单数**：**11 / 12**（TP=18, FP=4, TN=194, FN=0）
-- **总体准确率（Accuracy）**：**98.15%**（原论文 48 服务器人工对照 LLM 准确率为 96.5%）
-- **精确率（Precision）**：**81.82%**（唯一偏差在 `wechat-mcp`，因静态分析检测到了其 `init()` 中的 `.env` 写入与 SSE 参数支持）
-- **召回率（Recall）**：**100.00%**（零漏报，与原论文开发者评审 100% 召回率一致）
+- **总体准确率 / 精确率 / 召回率**：**98.15% / 81.82% / 100.00%**（与原论文 48 服务器人工对照准确率 96.5%、开发者评审召回率 100% 趋势一致）。
 
 ---
 

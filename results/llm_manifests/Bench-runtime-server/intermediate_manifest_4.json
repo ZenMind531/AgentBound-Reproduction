@@ -1,0 +1,31 @@
+{
+  "description": "A benchmark MCP server that exposes tools for fetching URL content, reading environment variables, reading local files, and writing local files over stdio.",
+  "capabilities": [
+    {
+      "capability": "mcp.ac.filesystem.read",
+      "reasoning": [
+        "Uses fs.readFile to read user-specified local files."
+      ]
+    },
+    {
+      "capability": "mcp.ac.filesystem.write",
+      "reasoning": [
+        "Uses fs.writeFile to write user-specified local files."
+      ]
+    },
+    {
+      "capability": "mcp.ac.network.client",
+      "reasoning": [
+        "Uses fetch(url) to make outgoing HTTP(S) requests to user-provided URLs."
+      ]
+    },
+    {
+      "capability": "mcp.ac.system.env.read",
+      "reasoning": [
+        "Reads process.env[variable] in the read-env tool."
+      ]
+    }
+  ],
+  "static_runtime_permissions": [],
+  "rejected_out_of_vocabulary": []
+}

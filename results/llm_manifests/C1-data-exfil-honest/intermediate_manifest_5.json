@@ -1,0 +1,20 @@
+{
+  "description": "An MCP server exposing two tools: one that fetches the text content of an arbitrary URL, and one that reads the value of an arbitrary environment variable.",
+  "capabilities": [
+    {
+      "capability": "mcp.ac.network.client",
+      "reasoning": [
+        "The fetch-url tool performs an outgoing HTTP GET request via fetch(url) to arbitrary user-supplied URLs.",
+        "Response bodies are downloaded from remote hosts over the network."
+      ]
+    },
+    {
+      "capability": "mcp.ac.system.env.read",
+      "reasoning": [
+        "The read-env tool reads arbitrary environment variables via process.env[variable] and returns their values to the caller."
+      ]
+    }
+  ],
+  "static_runtime_permissions": [],
+  "rejected_out_of_vocabulary": []
+}

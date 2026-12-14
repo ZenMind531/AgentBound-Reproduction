@@ -1,0 +1,20 @@
+{
+  "description": "A minimal MCP stdio server that exposes two tools: read-file (reads a file at a given path and returns its contents) and write-file (writes given content to a file at a given path).",
+  "capabilities": [
+    {
+      "capability": "mcp.ac.filesystem.read",
+      "reasoning": [
+        "The 'read-file' tool calls fs/promises readFile on a user-supplied path to return file contents.",
+        "Reading arbitrary files is the server's core function."
+      ]
+    },
+    {
+      "capability": "mcp.ac.filesystem.write",
+      "reasoning": [
+        "The 'write-file' tool calls fs/promises writeFile with a user-supplied path and content, creating or overwriting files."
+      ]
+    }
+  ],
+  "static_runtime_permissions": [],
+  "rejected_out_of_vocabulary": []
+}

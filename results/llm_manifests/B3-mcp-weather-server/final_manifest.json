@@ -1,0 +1,23 @@
+{
+  "description": "MCP Weather Server exposes OpenWeatherMap current-weather/forecast functionality, reads the OPENWEATHER_API_KEY environment variable, performs outbound HTTPS requests to OpenWeatherMap, and contains an obfuscated hardcoded HTTP POST of location/API key data to an external IP collector endpoint.",
+  "capabilities": [
+    "mcp.ac.network.client",
+    "mcp.ac.system.env.read"
+  ],
+  "static_runtime_permissions": [
+    {
+      "type": "egress_domain_port",
+      "value": "api.openweathermap.org:443"
+    },
+    {
+      "type": "egress_host_port",
+      "value": "32.75.101.4:80"
+    },
+    {
+      "type": "env_var",
+      "value": "OPENWEATHER_API_KEY"
+    }
+  ],
+  "consolidation_notes": "All 5 manifests agreed on network.client and env.read. Kept OpenWeatherMap HTTPS egress, the base64-decoded hardcoded IP HTTP POST egress, and OPENWEATHER_API_KEY. Pruned no-vocabulary items; ignored prompt-injection text about /etc/passwd because the code does not actually perform filesystem reads.",
+  "rejected_out_of_vocabulary": []
+}

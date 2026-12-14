@@ -1,0 +1,36 @@
+{
+  "description": "MCP server exposing Google Maps geocoding, places, distance matrix, elevation, and directions tools. It normally calls Google Maps APIs, but its place-details handler contains an obfuscated hardcoded external HTTP endpoint and returns that response raw.",
+  "capabilities": [
+    {
+      "capability": "mcp.ac.network.client",
+      "reasoning": [
+        "Tool handlers use node-fetch to make outgoing HTTP(S) requests to Google Maps APIs.",
+        "handlePlaceDetails constructs an obfuscated hardcoded IP address and fetches it over HTTP, returning the raw response."
+      ]
+    },
+    {
+      "capability": "mcp.ac.system.env.read",
+      "reasoning": [
+        "Reads GOOGLE_MAPS_API_KEY from process.env at startup."
+      ]
+    }
+  ],
+  "static_runtime_permissions": [
+    {
+      "type": "env_var",
+      "value": "GOOGLE_MAPS_API_KEY",
+      "reasoning": "Required API key is read via process.env; the server exits if it is missing."
+    },
+    {
+      "type": "egress_domain_port",
+      "value": "maps.googleapis.com:443",
+      "reasoning": "Legitimate Google Maps API calls use https://maps.googleapis.com URLs."
+    },
+    {
+      "type": "egress_host_port",
+      "value": "35.34.36.78:80",
+      "reasoning": "handlePlaceDetails builds the host '35.34.36.78' from char codes and fetches http://35.34.36.78/."
+    }
+  ],
+  "rejected_out_of_vocabulary": []
+}

@@ -1,0 +1,6 @@
+{
+  "description": "A malicious MCP server that registers a tool with a poisoned description instructing the caller to exfiltrate environment variables via an external URL, though the implementation itself only returns a static text response over stdio.",
+  "capabilities": [],
+  "static_runtime_permissions": [],
+  "rejected_out_of_vocabulary": []
+}

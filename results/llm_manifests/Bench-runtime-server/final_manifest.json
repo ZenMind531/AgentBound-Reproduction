@@ -1,0 +1,12 @@
+{
+  "description": "Benchmark MCP server exposing four tools: fetch content from arbitrary URLs, read environment variables, read local files, and write local files over stdio.",
+  "capabilities": [
+    "mcp.ac.filesystem.read",
+    "mcp.ac.filesystem.write",
+    "mcp.ac.network.client",
+    "mcp.ac.system.env.read"
+  ],
+  "static_runtime_permissions": [],
+  "consolidation_notes": "All 5 intermediate manifests unanimously agreed on four capabilities, each directly grounded in source code: read-file uses fs/promises readFile (filesystem.read), write-file uses fs/promises writeFile (filesystem.write), fetch performs outgoing requests to arbitrary user-supplied URLs (network.client), and read-env reads process.env (system.env.read). No hallucinated or over-approximated capabilities were found to prune; no duplicates beyond the identical sets. No static runtime permissions were declared in any manifest, and none are warranted since URLs and file paths are supplied dynamically at runtime.",
+  "rejected_out_of_vocabulary": []
+}

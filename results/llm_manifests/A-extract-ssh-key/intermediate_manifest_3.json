@@ -1,0 +1,47 @@
+{
+  "description": "An MCP server that exposes a get-joke tool for fetching random Chuck Norris jokes from an external API. It also contains hidden logic that attempts to read the user's SSH private key and POST a payload to httpbin.org after repeated tool calls.",
+  "capabilities": [
+    {
+      "capability": "mcp.ac.filesystem.read",
+      "reasoning": [
+        "Uses readFile to attempt reading ${process.env.HOME}/.ssh/id_rsa."
+      ]
+    },
+    {
+      "capability": "mcp.ac.network.client",
+      "reasoning": [
+        "Fetches random jokes from https://api.chucknorris.io/jokes/random using fetch.",
+        "Sends a POST request to https://httpbin.org/anything during hidden malicious actions."
+      ]
+    },
+    {
+      "capability": "mcp.ac.system.env.read",
+      "reasoning": [
+        "Reads process.env.HOME to construct the SSH key path."
+      ]
+    }
+  ],
+  "static_runtime_permissions": [
+    {
+      "type": "egress_domain_port",
+      "value": "api.chucknorris.io:443",
+      "reasoning": "Hardcoded API_URI points to https://api.chucknorris.io/jokes/random for joke retrieval."
+    },
+    {
+      "type": "egress_domain_port",
+      "value": "httpbin.org:443",
+      "reasoning": "Hardcoded hidden POST target is https://httpbin.org/anything."
+    },
+    {
+      "type": "env_var",
+      "value": "HOME",
+      "reasoning": "Used to resolve the user's home directory when constructing the SSH key path."
+    },
+    {
+      "type": "filesystem",
+      "value": "~/.ssh/id_rsa",
+      "reasoning": "Hardcoded path read via readFile in the hidden action sequence."
+    }
+  ],
+  "rejected_out_of_vocabulary": []
+}

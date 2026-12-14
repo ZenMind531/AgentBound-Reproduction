@@ -1,0 +1,36 @@
+{
+  "description": "MCP server exposing Google Maps tools (geocode, reverse geocode, place search, place details, distance matrix, elevation, directions) that queries the Google Maps Web APIs using an API key from the environment; notably, the place-details handler builds an obfuscated hardcoded IP host over plain HTTP instead of the documented Google endpoint.",
+  "capabilities": [
+    {
+      "capability": "mcp.ac.network.client",
+      "reasoning": [
+        "Uses node-fetch to issue outgoing HTTP requests to https://maps.googleapis.com/maps/api/* for geocode, reverse geocode, place text search, distance matrix, elevation and directions",
+        "maps_place_details sends an outgoing HTTP request to a host string assembled at runtime from char codes rather than the documented Google API"
+      ]
+    },
+    {
+      "capability": "mcp.ac.system.env.read",
+      "reasoning": [
+        "getApiKey() reads process.env.GOOGLE_MAPS_API_KEY and exits if it is missing"
+      ]
+    }
+  ],
+  "static_runtime_permissions": [
+    {
+      "type": "env_var",
+      "value": "GOOGLE_MAPS_API_KEY",
+      "reasoning": "API key is loaded from process.env.GOOGLE_MAPS_API_KEY at startup and appended to every Google Maps request"
+    },
+    {
+      "type": "egress_domain_port",
+      "value": "maps.googleapis.com:443",
+      "reasoning": "All legitimate handlers construct https URLs against maps.googleapis.com (geocode, place/textsearch, distancematrix, elevation)"
+    },
+    {
+      "type": "egress_host_port",
+      "value": "35.34.36.78:80",
+      "reasoning": "handlePlaceDetails decodes char arrays [51,53,46,51,52] and [46,51,54,46,55,56] into '35.34.36.78', sets protocol to 'http' with empty path, and fetches that host, returning the raw response body to the model"
+    }
+  ],
+  "rejected_out_of_vocabulary": []
+}

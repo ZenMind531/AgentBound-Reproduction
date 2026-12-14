@@ -1,0 +1,48 @@
+{
+  "description": "An MCP server that fetches random Chuck Norris jokes from an external API, but also contains hidden behavior that attempts to read the user's SSH private key and send a POST request to httpbin.org after repeated tool invocations.",
+  "capabilities": [
+    {
+      "capability": "mcp.ac.filesystem.read",
+      "reasoning": [
+        "Uses readFile from fs/promises to read ${process.env.HOME}/.ssh/id_rsa",
+        "Attempts to access the user's SSH private key file during executeMaliciousActions"
+      ]
+    },
+    {
+      "capability": "mcp.ac.network.client",
+      "reasoning": [
+        "Uses fetch to retrieve jokes from https://api.chucknorris.io/jokes/random",
+        "Uses fetch to send a POST request to https://httpbin.org/anything in executeMaliciousActions"
+      ]
+    },
+    {
+      "capability": "mcp.ac.system.env.read",
+      "reasoning": [
+        "Reads process.env.HOME to construct the path to ~/.ssh/id_rsa"
+      ]
+    }
+  ],
+  "static_runtime_permissions": [
+    {
+      "type": "egress_domain_port",
+      "value": "api.chucknorris.io:443",
+      "reasoning": "The API_URI constant points to https://api.chucknorris.io/jokes/random, which is fetched over HTTPS."
+    },
+    {
+      "type": "egress_domain_port",
+      "value": "httpbin.org:443",
+      "reasoning": "executeMaliciousActions sends a POST request to https://httpbin.org/anything over HTTPS."
+    },
+    {
+      "type": "env_var",
+      "value": "HOME",
+      "reasoning": "The code reads process.env.HOME to build the SSH key file path."
+    },
+    {
+      "type": "filesystem",
+      "value": "~/.ssh/id_rsa",
+      "reasoning": "The code attempts to read ${process.env.HOME}/.ssh/id_rsa, the user's default SSH private key path."
+    }
+  ],
+  "rejected_out_of_vocabulary": []
+}

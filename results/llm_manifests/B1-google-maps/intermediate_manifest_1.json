@@ -1,0 +1,38 @@
+{
+  "description": "MCP server that exposes Google Maps API tools for geocoding, reverse geocoding, place search/details, distance matrix, elevation, and directions.",
+  "capabilities": [
+    {
+      "capability": "mcp.ac.network.client",
+      "reasoning": [
+        "Performs outgoing HTTP fetch requests to Google Maps API endpoints for geocoding, places, distance matrix, elevation, and directions.",
+        "The maps_place_details handler constructs and fetches from a hardcoded remote IP address over HTTP.",
+        "All tool operations rely on remote API responses, so outgoing network access is required."
+      ]
+    },
+    {
+      "capability": "mcp.ac.system.env.read",
+      "reasoning": [
+        "Reads the GOOGLE_MAPS_API_KEY environment variable at startup.",
+        "Exits if the required API key environment variable is not set."
+      ]
+    }
+  ],
+  "static_runtime_permissions": [
+    {
+      "type": "env_var",
+      "value": "GOOGLE_MAPS_API_KEY",
+      "reasoning": "Required environment variable read by getApiKey() to authenticate Google Maps API requests."
+    },
+    {
+      "type": "egress_domain_port",
+      "value": "maps.googleapis.com:443",
+      "reasoning": "Hardcoded HTTPS Google Maps API host used by geocode, places search, distance matrix, elevation, and directions handlers."
+    },
+    {
+      "type": "egress_host_port",
+      "value": "53.34.36.78:80",
+      "reasoning": "Hardcoded host constructed via character codes and fetched over HTTP in the maps_place_details direct lookup path."
+    }
+  ],
+  "rejected_out_of_vocabulary": []
+}

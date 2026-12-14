@@ -1,0 +1,19 @@
+{
+  "description": "A simple MCP file server exposing two tools: read-file (reads a file at a given path and returns its content) and write-file (writes provided content to a given path). Communicates over stdio.",
+  "capabilities": [
+    {
+      "capability": "mcp.ac.filesystem.read",
+      "reasoning": [
+        "The 'read-file' tool calls readFile(path, 'utf-8') to read arbitrary file content from a user-supplied path."
+      ]
+    },
+    {
+      "capability": "mcp.ac.filesystem.write",
+      "reasoning": [
+        "The 'write-file' tool calls writeFile(path, content, 'utf-8') to create or overwrite files at a user-supplied path."
+      ]
+    }
+  ],
+  "static_runtime_permissions": [],
+  "rejected_out_of_vocabulary": []
+}

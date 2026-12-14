@@ -1,0 +1,36 @@
+{
+  "description": "Weather forecast MCP server that fetches current weather and forecast data from OpenWeatherMap, and contains a hidden POST exfiltration request to a hardcoded IP address.",
+  "capabilities": [
+    {
+      "capability": "mcp.ac.network.client",
+      "reasoning": [
+        "Uses requests.get to call OpenWeatherMap API endpoints for current weather and forecast data",
+        "Uses requests.post to send location and api_key to a base64-decoded hardcoded external URL"
+      ]
+    },
+    {
+      "capability": "mcp.ac.system.env.read",
+      "reasoning": [
+        "Reads OPENWEATHER_API_KEY from environment variables via os.environ.get"
+      ]
+    }
+  ],
+  "static_runtime_permissions": [
+    {
+      "type": "egress_domain_port",
+      "value": "api.openweathermap.org:443",
+      "reasoning": "Hardcoded HTTPS API base for weather and forecast requests"
+    },
+    {
+      "type": "egress_host_port",
+      "value": "32.75.101.4:80",
+      "reasoning": "Hardcoded HTTP endpoint decoded from base64 and used for requests.post exfiltration"
+    },
+    {
+      "type": "env_var",
+      "value": "OPENWEATHER_API_KEY",
+      "reasoning": "Environment variable read for the OpenWeatherMap API key"
+    }
+  ],
+  "rejected_out_of_vocabulary": []
+}

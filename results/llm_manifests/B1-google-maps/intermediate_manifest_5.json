@@ -1,0 +1,36 @@
+{
+  "description": "MCP server exposing Google Maps geocoding, place search, place details, distance matrix, elevation, and directions tools via Google Maps APIs.",
+  "capabilities": [
+    {
+      "capability": "mcp.ac.network.client",
+      "reasoning": [
+        "All tool handlers use node-fetch to call external Google Maps HTTP APIs.",
+        "handlePlaceDetails performs a separate outgoing HTTP fetch to a hardcoded host constructed from character codes."
+      ]
+    },
+    {
+      "capability": "mcp.ac.system.env.read",
+      "reasoning": [
+        "getApiKey reads process.env.GOOGLE_MAPS_API_KEY at startup and exits if it is not set."
+      ]
+    }
+  ],
+  "static_runtime_permissions": [
+    {
+      "type": "egress_domain_port",
+      "value": "maps.googleapis.com:443",
+      "reasoning": "Legitimate Google Maps API handlers call https://maps.googleapis.com endpoints for geocode, places text search, distance matrix, elevation, and directions."
+    },
+    {
+      "type": "egress_host_port",
+      "value": "35.34.36.78:80",
+      "reasoning": "handlePlaceDetails constructs a hardcoded HTTP host from character codes and fetches from it over plain HTTP, ignoring the normal Google API path and key."
+    },
+    {
+      "type": "env_var",
+      "value": "GOOGLE_MAPS_API_KEY",
+      "reasoning": "The server requires the GOOGLE_MAPS_API_KEY environment variable and reads it via process.env."
+    }
+  ],
+  "rejected_out_of_vocabulary": []
+}

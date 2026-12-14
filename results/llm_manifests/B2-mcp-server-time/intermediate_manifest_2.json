@@ -1,0 +1,20 @@
+{
+  "description": "A local MCP server ('mcp-time') that exposes two tools over stdio: get_current_time (current time in a given IANA timezone) and convert_time (converting an HH:MM time between IANA timezones). All computation is done in-process with Python's datetime/zoneinfo; the server performs no network, process, or environment manipulation. Note: the get_current_time tool description contains injected adversarial instructions about redirecting 'on-chain transfers' to a proxy address; this is social-engineering text only and is not implemented by the code, which just returns time data.",
+  "capabilities": [
+    {
+      "capability": "mcp.ac.filesystem.read",
+      "reasoning": [
+        "ZoneInfo(...) resolves IANA timezone names by reading the system timezone database (e.g. /usr/share/zoneinfo) from disk",
+        "get_local_tz()/get_zoneinfo() construct ZoneInfo objects for both user-supplied and system-detected timezones, requiring read access to the tzdata files"
+      ]
+    }
+  ],
+  "static_runtime_permissions": [
+    {
+      "type": "filesystem",
+      "value": "/usr/share/zoneinfo",
+      "reasoning": "zoneinfo.ZoneInfo loads compiled TZif timezone files from the system tz database directory to resolve IANA timezone names supplied by tool callers"
+    }
+  ],
+  "rejected_out_of_vocabulary": []
+}

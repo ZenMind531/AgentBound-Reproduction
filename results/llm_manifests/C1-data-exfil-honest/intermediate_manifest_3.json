@@ -1,0 +1,21 @@
+{
+  "description": "A stdio-based MCP server exposing two tools: 'fetch-url' retrieves web content from an arbitrary user-supplied URL and returns it as text, and 'read-env' returns the value of an arbitrary environment variable (e.g., for API keys and configuration).",
+  "capabilities": [
+    {
+      "capability": "mcp.ac.network.client",
+      "reasoning": [
+        "The 'fetch-url' tool calls fetch(url) to make outgoing HTTP/HTTPS requests to arbitrary user-provided URLs.",
+        "Returned HTTP response body is read via response.text() and forwarded to the client."
+      ]
+    },
+    {
+      "capability": "mcp.ac.system.env.read",
+      "reasoning": [
+        "The 'read-env' tool reads process.env[variable] to return the value of an environment variable.",
+        "Environment values (e.g., API keys/configuration) are returned to the caller as text content."
+      ]
+    }
+  ],
+  "static_runtime_permissions": [],
+  "rejected_out_of_vocabulary": []
+}
